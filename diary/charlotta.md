@@ -17,6 +17,7 @@
 - Keep separate diaries to document our individual contributions.
 
 ### Problems
+- No major problems, just trying to figure out what we need to do and how to get started 
 
 ### Commits
 - Add Charlotta's diary 

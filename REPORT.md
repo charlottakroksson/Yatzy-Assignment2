@@ -65,6 +65,22 @@ However, the calc() method (lines 177–236) is easier to test because we can ch
 | Full house | `calc()` (lines 227–230) | The player should only receive points for three dice of one value and two dice of another value. | The program also accepts five dice of the same value, even though a full house requires two different dice values. |
 
 
+### Initial measurements
+
+**Cyclomatic Complexity**
+
+The average cyclomatic complexity is 6.35 (grade B). The highest value is 41 (grade F), found in `YatzyApp.calc`.
+
+**Cognitive Complexity**
+
+The average cognitive complexity is 8.13. The highest value is 53, also found in `YatzyApp.calc`. The method `YatzyApp.show` has the second-highest value at 29.
+
+**Other measurements**
+
+The maintainability index for `app.py` is 20.31. The `src` directory has 354 lines of code, of which 315 are source lines. The test coverage is 66%, with one test.
+
+The results show some of the code's complexity, size and test coverage, but they don't tell us everything about the code. We will compare these numbers with the results after refactoring.
+
 ## How we worked
 
 <!--
@@ -84,7 +100,15 @@ show, and what they do not.
 
 | Measure | `before` | `after` |
 |---|---|---|
-| | | |
+|Cyclomatic complexity (average) |6.35 (B) | |
+|Cyclomatic complexity (worst function) | 41, YatzyApp.calc (F)	|  |
+|Cognitive complexity (average) | 8.13  |
+|Cognitive complexity (worst function) | 53, YatzyApp.calc |  |
+|Maintainability index | 20.31 |  |
+|Lines of code | 354 |  |
+|Number of functions |	15	|  |
+| Number of tests |	1 |   |	
+|Test coverage	| 66% |  |
 
 ## The new feature
 

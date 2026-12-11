@@ -1,4 +1,4 @@
-# Assignment 2: *the name of your group*
+# Assignment 2: *Group 11 - Charlotta Kroksson & Felicia Hornesjö*
 
 <!--
 The group's report: 1–2 pages, in your own words. Keep the headings, and replace each comment with your text.
@@ -8,9 +8,9 @@ each phase asks you to note down.
 
 | Member | Part |
 |---|---|
-| *name* | *scoring, game or app* |
-| *name* | |
-| *name* | |
+| *Charlotta Kroksson* | *scoring, game or app* |
+| *Felicia Hornesjö* | *scoring, game or app*|
+
 
 ## What we found
 
@@ -19,6 +19,51 @@ Phase 1. The code as you got it: the four layers (scoring, dice, state, user int
 one is, the smells you found (by name, with the line), what makes the code hard to test, and
 the bugs you found by playing and by reading.
 -->
+
+### Layers
+The original implementation consists of two classes, `EndScreen` and `YatzyApp`. One weakness of the original code is the lack of a clear separation between layers, as several responsibilities are mixed together within the `YatzyApp` class.
+
+Although the layers are not clearly separated, three main areas of responsibility can be identified: user interface (App), game logic and game state (Game), and score calculation (Scoring).
+
+One example of mixed responsibilities can be found in the `action_score()` method (lines 238–281), where all three areas of responsibility can be identified.
+
+The method starts by retrieving information from the user interface using `query_one()` and `cursor_row` (lines 239–241), which is part of App. On lines 251–258, the game rules are checked, which is part of Game. However, the same lines also contain calls to the `show()` method to update the user interface when a game rule is violated.
+
+On lines 266–269, the game state is changed to prepare for the next turn, followed by another update of the user interface on line 270. Finally, the bonus rule is applied and the total score is updated (lines 279–280), which is part of Scoring, before the end screen is displayed using `push_screen()` on line 281.
+
+When looking more closely at the `show()` method itself (lines 286–342), we can also see how two different responsibilities are mixed together. Lines 325 and 327 handle the scoring logic by checking the bonus condition and adding the bonus points to the total score, while line 326 handles the presentation of the bonus points, including the formatting and colour of the text.
+
+The lack of separation between these responsibilities makes the code difficult to follow and understand. It also makes it more difficult to maintain, debug and test each part independently.
+
+However, a method that we consider to have a more clearly defined responsibility is `calc()` (lines 177–236), as it only handles score calculation and returns the result. It does not depend on the user interface or change the game state.
+
+### Code smells
+
+
+
+| Code smell | Location in code | Observation | Impact |
+| --- | --- | --- | --- |
+| Poor naming | `__init__()` (lines 100–103), `action_roll()` (lines 156–159) | Several variable names, such as `d`, `h`, `r` and `sc`, are too short and do not clearly describe what the variables represent. | This makes the code harder to read, understand and maintain, both for other developers and for the original developer when returning to the code after some time. |
+| Duplicated code | `__init__()` (lines 100–104), `new_game()` (lines 137–141) | The same code is repeated in both methods when setting the initial game state. | This makes the code harder to maintain because changes need to be made in multiple places. |
+| Long and complex methods | `calc()` (lines 177–236), `action_score()` (lines 238–281), `show()` (lines 286–342) | Several methods are long and contain many loops and conditions. | This makes the code harder to read, understand and debug. |
+| Magic numbers | `action_score()` (lines 279–281), `show()` (lines 325–327) | Magic numbers, such as `63` and `50`, are used in several places without clearly explaining what they represent. | This makes the code harder to read and understand. It also makes maintenance more difficult because the values need to be changed in multiple places. |
+| Potential dead code | `old_bonus()` (lines 344–348) | The `old_bonus()` method appears to be unused, as the bonus calculation is already handled in other methods. | Keeping unused code makes the code harder to understand and maintain. |
+
+### Testability
+The lack of separation between responsibilities also affects the testability of the program. Since the game logic and the user interface are mixed together, it is difficult to test them separately. This makes it harder to know if the program still works correctly after changes are made to the code.
+
+Another example is the use of random.randint() (line 158), which makes testing harder because we can get different dice values each time we run a test.
+
+However, the calc() method (lines 177–236) is easier to test because we can choose the input values and know what result to expect.
+
+### Bugs
+| Bugs | Location in code | Observation | Impact |
+| --- | --- | --- | --- |
+| Bonus calculation | `action_score()` (lines 279–281), `show()` (lines 325–327) | The player should receive 50 bonus points when reaching 63 points or more in the upper section. | The player does not receive the bonus when reaching exactly 63 points because the condition requires more than 63 points. |
+| One pair | `calc()` (lines 194–198) | If there are two pairs, the player should receive points for the highest pair. | The program automatically selects the lowest pair instead of the highest pair. |
+| Two pairs | `calc()` (lines 199–208) | The player should only receive points for two pairs with different dice values. | The program counts four of a kind as two pairs and incorrectly awards points. |
+| Full house | `calc()` (lines 227–230) | The player should only receive points for three dice of one value and two dice of another value. | The program also accepts five dice of the same value, even though a full house requires two different dice values. |
+
 
 ## How we worked
 

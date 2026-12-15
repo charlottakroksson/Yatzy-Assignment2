@@ -1,4 +1,4 @@
-from helper import roll
+from helper import hold, roll
 
 
 # Rolling
@@ -21,3 +21,23 @@ def test_third_roll(play):
 
     assert screen.dice == [3, 4, 5, 6, 1]
     assert "Rolls ○ ○ ○" in screen.info
+
+
+# Holding
+def test_hold_die(play):
+    screen = play([1, 2, 3, 4, 5], roll() + hold(1))
+
+    assert screen.held == [True, False, False, False, False]
+
+
+def test_release_die(play):
+    screen = play([1, 2, 3, 4, 5], roll() + hold(1) + hold(1))
+
+    assert screen.held == [False, False, False, False, False]
+
+
+def test_keep_held_die(play):
+    screen = play([1, 2, 3, 4, 5, 3, 4, 5, 6], roll() + hold(1) + roll())
+
+    assert screen.dice == [1, 3, 4, 5, 6]
+    assert screen.held == [True, False, False, False, False]

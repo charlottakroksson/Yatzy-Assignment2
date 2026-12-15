@@ -43,6 +43,21 @@ def test_keep_held_die(play):
     assert screen.held == [True, False, False, False, False]
 
 
+def test_hold_multiple_dice(play):
+    screen = play([1, 2, 3, 4, 5], roll() + hold(1, 3, 5))
+
+    assert screen.held == [True, False, True, False, True]
+
+
+def test_roll_with_all_dice_held(play):
+    screen = play([1, 2, 3, 4, 5], roll() + hold(1, 2, 3, 4, 5) + roll())
+
+    assert screen.dice == [1, 2, 3, 4, 5]
+    assert screen.held == [True, True, True, True, True]
+    assert "Rolls ● ○ ○" in screen.info
+    assert screen.status == "Hold dice with 1-5 and roll again, or score."
+
+
 # Refused moves
 def test_score_before_rolling(play):
     screen = play([], choose("Chance"))

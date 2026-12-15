@@ -31,3 +31,24 @@ def test_sixes_score(play):
     screen = play([6, 6, 6, 6, 1], roll() + choose("Sixes"))
 
     assert screen.scores["Sixes"] == "24"
+
+def test_one_pair_score(play):
+    screen = play([3, 3, 2, 4, 5], roll() + choose("One pair"))
+
+    assert screen.scores["One pair"] == "6"
+
+def test_two_pairs_score(play):
+    screen = play([2, 2, 5, 5, 6], roll() + choose("Two pairs"))
+
+    assert screen.scores["Two pairs"] == "14"
+
+def test_three_of_a_kind_score(play):
+    screen = play([4, 4, 4, 2, 6], roll() + choose("Three of a kind"))
+
+    assert screen.scores["Three of a kind"] == "12"
+
+def test_four_of_a_kind_score(play):
+    screen = play([5, 5, 5, 5, 2], roll() + choose("Four of a kind"))
+
+    assert screen.scores["Four of a kind"] == "20"
+

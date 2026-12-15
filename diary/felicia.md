@@ -35,3 +35,47 @@ Added Felicia's diary (felicia.md)
 ### Commits
 - `Created metrics file`
 - `Documented initial measurements in report`
+
+
+### 2026-12-15
+
+### What I did
+- Added characterisation tests for all Yatzy scoring categories.
+
+- Added tests for the upper section bonus, including scores of exactly 63 and 64 points.
+
+- Added a test for completing a full game and reaching the end screen.
+
+- Temporarily changed the scoring code to check that the tests detected the change.
+
+- Ran the tests and uv run poe check. All checks passed.
+
+- Pushed my changes to the characterisation-scoring branch
+
+### Decisions and reasons
+
+- I wrote tests for all scoring categories to document how the game works before making changes.
+
+- I added tests for both 63 and 64 points to show the current bonus behaviour.
+
+- I kept the tests focused on the existing implementation because this is the characterisation phase. The bug will be fixed later.
+
+### Problems
+
+According to the Yatzy rules and the README, the player should get 50 points in bonus when the total score in the upper section is 63 points or more.
+
+But the game only gives the bonus when the sum is HIGHER than 63. If the player gets exactly 63 points, no bonus is given. The bonus is only given from 64 points.
+
+I added tests for both 63 and 64 points to show this problem. The tests show what the game does right now. We will fix this bug later.
+
+**Commits:**
+
+- Add scoring tests for Ones to Fours
+
+- Add the last scoring tests for upper section
+
+- Add scoring tests for pairs and three and four of a kind
+
+- Add scoring and complete game characterisation tests
+
+- Format scoring tests with Ruff

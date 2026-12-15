@@ -1,4 +1,4 @@
-from helper import hold, roll
+from helper import choose, hold, roll
 
 
 # Rolling
@@ -41,3 +41,37 @@ def test_keep_held_die(play):
 
     assert screen.dice == [1, 3, 4, 5, 6]
     assert screen.held == [True, False, False, False, False]
+
+
+# Refused moves
+def test_score_before_rolling(play):
+    screen = play([], choose("Chance"))
+
+    assert screen.status == "Roll the dice first."
+
+
+def test_hold_before_rolling(play):
+    screen = play([], hold(1))
+
+    assert screen.status == "Roll the dice first."
+
+
+def test_fourth_roll_refused(play):
+    screen = play([1, 2, 3, 4, 5, 2, 3, 4, 5, 6, 3, 4, 5, 6, 1], roll() + roll() + roll() + roll())
+
+    assert screen.status == "No rolls left: choose a category and press enter."
+
+
+def test_hold_after_third_roll(play):
+    screen = play([1, 2, 3, 4, 5, 2, 3, 4, 5, 6, 3, 4, 5, 6, 1], roll() + roll() + roll() + hold(1))
+
+    assert screen.status == "No rolls left: choose a category."
+
+
+def test_score_in_used_category(play):
+    screen = play(
+        [1, 2, 3, 4, 5, 2, 3, 4, 5, 6],
+        roll() + choose("Chance") + roll() + choose("Chance"),
+    )
+
+    assert screen.status == "Chance is already used. Choose another category."

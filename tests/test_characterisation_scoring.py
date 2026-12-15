@@ -21,3 +21,13 @@ def test_fours_score(play):
     screen = play([4, 4, 4, 4, 2], roll() + choose("Fours"))
 
     assert screen.scores["Fours"] == "16"
+
+def test_fives_score(play):
+    screen = play([5, 5, 5, 2, 3], roll() + choose("Fives"))
+
+    assert screen.scores["Fives"] == "15"
+
+def test_sixes_score(play):
+    screen = play([6, 6, 6, 6, 1], roll() + choose("Sixes"))
+
+    assert screen.scores["Sixes"] == "24"

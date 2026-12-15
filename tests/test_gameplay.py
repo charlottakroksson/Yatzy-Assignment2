@@ -89,3 +89,14 @@ def test_round_flow(play):
     assert "Round 2 of 15" in screen.info
     assert "Rolls ● ● ●" in screen.info
     assert screen.status == "Chance: 19 points."
+
+
+# New game
+def test_new_game(play):
+    screen = play([], [])
+
+    assert "Round 1 of 15" in screen.info
+    assert "Rolls ● ● ●" in screen.info
+    assert screen.dice == [0, 0, 0, 0, 0]
+    assert screen.held == [False, False, False, False, False]
+    assert screen.scores["Total"] == "0"

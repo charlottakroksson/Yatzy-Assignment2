@@ -75,3 +75,17 @@ def test_score_in_used_category(play):
     )
 
     assert screen.status == "Chance is already used. Choose another category."
+
+
+# Round flow
+def test_round_flow(play):
+    screen = play(
+        [1, 2, 3, 4, 5, 3, 4, 5, 6],
+        roll() + hold(1) + roll() + choose("Chance"),
+    )
+
+    assert screen.scores["Chance"] == "19"
+    assert screen.scores["Total"] == "19"
+    assert "Round 2 of 15" in screen.info
+    assert "Rolls ● ● ●" in screen.info
+    assert screen.status == "Chance: 19 points."

@@ -39,3 +39,45 @@ I found it most difficult to identify the different layers because the responsib
 
 ### Commits
 - Add What we found from the original Yatzy code in REPORT.md
+## 2026-12-14 - 2026-12-15
+
+### What I did
+
+- Created a separate branch called `tests/gameplay`.
+- Added a total of 15 characterisation tests.
+- Added tests for rolling and holding dice.
+- Added tests for refused moves and their status messages.
+- Added tests for the initial game state and the flow of a round.
+- Increased the test coverage from 66% to 75% and checked it again after adding additional tests but still 75%.
+- Temporarily changed the number of rolls to check that the tests detected the change.
+- Restored the original code and ran `uv run poe check`. All checks passed.
+- Pushed my changes to the `tests/gameplay` branch.
+
+### Decisions and reasons
+
+- I divided the tests into different categories to keep them organised.
+- I made separate commits for each category to make the changes easier to follow.
+- I used `print()` to understand the current behaviour before writing assertions.
+- I decided to keep the additional tests even though they did not increase the test coverage.
+
+### Problems
+
+#### Imports and formatting
+
+- I had some issues with imports and formatting. I realised that passing tests is only one part of checking code quality.
+
+#### Test coverage
+
+- I expected the additional tests to increase the test coverage, but it remained at 75%.
+- When I temporarily changed the number of rolls from three to two, the new game test failed.
+- This helped me realise that a test can still be useful even if it does not increase the coverage.
+
+### Commits
+
+- Create gameplay test file
+- Add rolling tests
+- Add holding tests
+- Add refused move tests
+- Add round flow tests
+- Add new game test
+- Extend holding tests

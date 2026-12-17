@@ -39,6 +39,7 @@ I found it most difficult to identify the different layers because the responsib
 
 ### Commits
 - Add What we found from the original Yatzy code in REPORT.md
+
 ## 2026-12-14 - 2026-12-15
 
 ### What I did
@@ -60,7 +61,6 @@ I found it most difficult to identify the different layers because the responsib
 - I used `print()` to understand the current behaviour before writing assertions.
 - I decided to keep the additional tests even though they did not increase the test coverage.
 
-### Problems
 
 #### Imports and formatting
 
@@ -81,3 +81,40 @@ I found it most difficult to identify the different layers because the responsib
 - Add round flow tests
 - Add new game test
 - Extend holding tests
+
+## 2026-12-17
+
+## What I did
+
+Worked together with Felicia on separating the different responsibilities in the Yatzy application.
+
+Moved the scoring logic into scoring.py.
+
+Created a separate Game class in game.py to handle the game state and rules.
+
+Updated app.py to work with the new structure.
+
+Ran the checks throughout the refactoring to make sure the behaviour remained unchanged.
+
+Confirmed that all 34 tests passed.
+
+### Decisions and reasons
+
+We decided to work together during Phase 3 because the changes affected several parts of the application.
+
+We discussed which responsibilities belong in Scoring, Game and App.
+
+We made changes in small steps to reduce the risk of breaking the existing functionality.
+
+We kept the existing behaviour and left the bug fixes for Phase 4.
+
+### Problems
+
+It was sometimes difficult to decide which parts of the code belonged in the game logic and which belonged in the user interface. Working through this together helped me better understand the importance of separating responsibilities and how this can make the code easier to understand and maintain.
+
+### Commits
+
+- Move scoring to separate file
+- Update report with additional text
+- Move game logic into separate Game class
+- Added Phase 3 refactoring in Report

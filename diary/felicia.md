@@ -79,3 +79,27 @@ I added tests for both 63 and 64 points to show this problem. The tests show wha
 - Add scoring and complete game characterisation tests
 
 - Format scoring tests with Ruff
+
+### 2026-12-15
+
+### What I did
+- Started Phase 3 – Refactoring.
+- Moved the scoring code into a separate `scoring.py` file.
+- Created a `Game` class in `game.py` to handle the game state and rules.
+- Updated the application to work with the new files.
+- Discussed how to divide the code between the different classes.
+- Ran the tests and `uv run poe check`. All 34 tests passed.
+
+### Decisions and reasons
+- We decided to separate the scoring code from the game logic to make the code easier to understand.
+- We created a `Game` class to keep track of the game and its rules.
+- We made the changes step by step and ran the tests to make sure nothing broke.
+
+### Problems
+- We were unsure about how `scoring.py` and `game.py` should work together.
+- We had to discuss which code should go in each file and how to organise everything.
+
+### Commits
+-  Move scoring to separate file
+- Move game logic into separate Game class
+- Added Phase 3 refactoring to Report

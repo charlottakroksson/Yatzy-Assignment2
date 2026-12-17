@@ -82,6 +82,13 @@ The maintainability index for `app.py` is 20.31. The `src` directory has 354 lin
 The results show some of the code's complexity, size and test coverage, but they don't tell us everything about the code. We will compare these numbers with the results after refactoring.
 
 ## How we worked
+### Work process and contributions
+
+We divided the work to save time. Each of us focused mainly on our own part, but we worked closely together and followed each other's progress. This helped us work more efficiently while still understanding the whole project.
+
+Felicia focused on the Yatzy scoring and added characterisation tests for all scoring categories. She also tested the upper section bonus and a full game. As we had already noticed in Phase 1, the game does not give the 50 point bonus when the player gets exactly 63 points. The tests confirmed this behaviour.
+
+We also merged our branches into `main` so that all our tests were included. After the merge, we ran the checks and confirmed that all 34 tests passed. The total test coverage was 91%.
 
 <!--
 Phases 2–4, in short: the characterisation tests, how you split the code into three parts and what the boundaries

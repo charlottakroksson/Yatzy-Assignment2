@@ -86,6 +86,8 @@ The results show some of the code's complexity, size and test coverage, but they
 
 We divided the work to save time. Each of us focused mainly on our own part, but we worked closely together and followed each other's progress. This helped us work more efficiently while still understanding the whole project.
 
+Charlotta focused on gameplay and added 15 characterisation tests for rolling, holding, refused moves and game flow. After first coverage check the tests increased the coverage from 66% to 75%. Some additional tests did not increase the coverage, which helped us realise that testing different behaviours can be just as important as increasing the coverage percentage.
+
 Felicia focused on the Yatzy scoring and added characterisation tests for all scoring categories. She also tested the upper section bonus and a full game. As we had already noticed in Phase 1, the game does not give the 50 point bonus when the player gets exactly 63 points. The tests confirmed this behaviour.
 
 We also merged our branches into `main` so that all our tests were included. After the merge, we ran the checks and confirmed that all 34 tests passed. The total test coverage was 91%.
